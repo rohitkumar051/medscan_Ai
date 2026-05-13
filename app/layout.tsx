@@ -1,5 +1,5 @@
 import "./globals.css";
-import { DEFAULT_THEME, getThemeBootstrapScript } from "@/lib/theme";
+import { DEFAULT_THEME } from "@/lib/theme";
 
 export default function RootLayout({
   children,
@@ -14,7 +14,6 @@ export default function RootLayout({
       style={{ colorScheme: DEFAULT_THEME }}
     >
       <body className={DEFAULT_THEME} suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: getThemeBootstrapScript() }} />
         {children}
       </body>
     </html>

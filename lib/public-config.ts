@@ -1,7 +1,14 @@
 function requirePublicEnv(name: string, value: string | undefined) {
-
   if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
+    if (process.env.NODE_ENV === "production") {
+      throw new Error(`Missing required environment variable: ${name}`);
+    }
+
+    console.warn(
+      `Warning: ${name} is not defined. Falling back to an empty string in development.`
+    );
+
+    return "";
   }
 
   return value;
